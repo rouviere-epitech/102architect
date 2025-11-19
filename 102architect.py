@@ -1,23 +1,124 @@
 import sys 
+import math
 
-while True:
+def usage():
+    with open('usage.txt', 'r') as f:
+        print(f.read())
+    exit(0)
+
+def reflection():
     try:
-        if sys.argv[1] == "-h":
-            print("USAGE")
-            print("     ./102architect x y transfo1 arg11 [arg12] [transfo2 arg21 [arg22]] ...")
-            print()
-            print()
-            print("DESCRIPTION")
-            print("     x abscissa of the original point")
-            print("     y ordinate of the original point")
-            print("     transfo arg1 [arg2]")
-            print("     -t i j translation along vector (i, j)")
-            print("     -z m n scaling by factors m (x-axis) and n (y-axis)")
-            print("     -r d rotation centered in O by a d degree angle")
-            print("     -s d reflection over the axis passing through O with an inclination")
-            print("         angle of d degrees")
-            break
-        else:
-            exit(84)
+        x = int(sys.argv[1])
+        y = int(sys.argv[2])
+        i = int(sys.argv[4])
     except:
         exit(84)
+    a = x * i
+    b = x * i
+    print("Reflection over an axis with an inclination angle of ", end ="")
+    print(i, end ="")
+    print(" degree")
+    tab = [[math.cos(2*math.radians(i)), (math.sin(2*math.radians(i))), 0], [math.sin(2*math.radians(i)), -math.cos(2*math.radians(i)), 0], [0, 0, 1]]
+    for i in range(3):
+        for m in range(3):
+            print("%.2f" % float(tab[i][m]), end="  ")
+        print()
+    print("(", end ="")
+    print("%.2f" % float(x), end =", ")
+    print("%.2f" % float(y), end =") => (")
+    print("%.2f" % float(x), end =", ")
+    print("%.2f" % float(y), end =")")
+    print()
+    exit(0)
+
+def rotation():
+    try:
+        x = int(sys.argv[1])
+        y = int(sys.argv[2])
+        i = int(sys.argv[4])
+    except:
+        exit(84)
+    a = x * i
+    b = x * i
+    print("Rotation by a ", end ="")
+    print(i, end ="")
+    print(" degree angle")
+    tab = [[math.cos(math.radians(i)), -(math.sin(math.radians(i))), 0], [math.sin(math.radians(i)), math.cos(math.radians(i)), 0], [0, 0, 1]]
+    for i in range(3):
+        for m in range(3):
+            print("%.2f" % float(tab[i][m]), end="  ")
+        print()
+    print("(", end ="")
+    print("%.2f" % float(x), end =", ")
+    print("%.2f" % float(y), end =") => (")
+    print("%.2f" % float(y), end =", ")
+    print("%.2f" % float(x), end =")")
+    print()
+    exit(0)
+
+def scaling():
+    try:
+        x = int(sys.argv[1])
+        y = int(sys.argv[2])
+        i = int(sys.argv[4])
+        j = int(sys.argv[5])
+    except:
+        exit(84)
+    a = x * i
+    b = y * j
+    print("Scaling by factors ", end ="")
+    print(i, end ="")
+    print(" and", j)
+    tab = [[i, 0, 0], [0, j, 0], [0, 0, 1]]
+    for i in range(3):
+        for m in range(3):
+            print("%.2f" % float(tab[i][m]), end="  ")
+        print()
+    print("(", end ="")
+    print("%.2f" % float(x), end =", ")
+    print("%.2f" % float(y), end =") => (")
+    print("%.2f" % float(a), end =", ")
+    print("%.2f" % float(b), end =")")
+    print()
+    exit(0)
+
+def translation():
+    try:
+        x = int(sys.argv[1])
+        y = int(sys.argv[2])
+        i = int(sys.argv[4])
+        j = int(sys.argv[5])
+    except:
+        exit(84)
+    a = x + i
+    b = y + j
+    print("Translation along vector (", end = "")
+    print(i, end ="")
+    print(",", j, end ="")
+    print(")")
+    tab = [[1, 0, i], [0, 1, j], [0, 0, 1]]
+    for i in range(3):
+        for m in range(3):
+            print("%.2f" % float(tab[i][m]), end="  ")
+        print()
+    print("(", end ="")
+    print("%.2f" % float(x), end =", ")
+    print("%.2f" % float(y), end =") => (")
+    print("%.2f" % float(a), end =", ")
+    print("%.2f" % float(b), end =")")
+    print()
+    exit(0)
+
+if len(sys.argv) == 2 and sys.argv[1] == "-h":
+    usage()
+if len(sys.argv) == 6:
+    if sys.argv[3] == "-t":
+        translation()
+    if sys.argv[3] == "-z":
+        scaling()
+if len(sys.argv) == 5:
+    if sys.argv[3] == "-r":
+        rotation()
+    if sys.argv[3] == "-s":
+        reflection()
+exit(84)
