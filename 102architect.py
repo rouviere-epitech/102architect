@@ -17,11 +17,11 @@ def reflection():
     b = -math.cos(2*math.radians(i)) * y
     print("Reflection over an axis with an inclination angle of ", end ="")
     print(i, end ="")
-    print(" degree")
+    print(" degrees")
     tab = [[math.cos(2*math.radians(i)), (math.sin(2*math.radians(i))), 0], [math.sin(2*math.radians(i)), -math.cos(2*math.radians(i)), 0], [0, 0, 1]]
     for i in range(3):
         for m in range(3):
-            print("%.2f" % float(tab[i][m]), end="  ")
+            print("%.2f" % float(tab[i][m]), end=" ")
         print()
     print("(", end ="")
     print("%.2f" % float(x), end =", ")
@@ -46,7 +46,7 @@ def rotation():
     tab = [[math.cos(math.radians(i)), -(math.sin(math.radians(i))), 0], [math.sin(math.radians(i)), math.cos(math.radians(i)), 0], [0, 0, 1]]
     for i in range(3):
         for m in range(3):
-            print("%.2f" % float(tab[i][m]), end="  ")
+            print("%.2f" % float(tab[i][m]), end=" ")
         print()
     print("(", end ="")
     print("%.2f" % float(x), end =", ")
@@ -72,7 +72,7 @@ def scaling():
     tab = [[i, 0, 0], [0, j, 0], [0, 0, 1]]
     for i in range(3):
         for m in range(3):
-            print("%.2f" % float(tab[i][m]), end="  ")
+            print("%.2f" % float(tab[i][m]), end=" ")
         print()
     print("(", end ="")
     print("%.2f" % float(x), end =", ")
@@ -99,7 +99,7 @@ def translation():
     tab = [[1, 0, i], [0, 1, j], [0, 0, 1]]
     for i in range(3):
         for m in range(3):
-            print("%.2f" % float(tab[i][m]), end="  ")
+            print("%.2f" % float(tab[i][m]), end=" ")
         print()
     print("(", end ="")
     print("%.2f" % float(x), end =", ")
