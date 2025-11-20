@@ -13,8 +13,8 @@ def reflection():
         i = int(sys.argv[4])
     except:
         exit(84)
-    a = x * i
-    b = x * i
+    a = math.cos(2*math.radians(i)) * x
+    b = -math.cos(2*math.radians(i)) * y
     print("Reflection over an axis with an inclination angle of ", end ="")
     print(i, end ="")
     print(" degree")
@@ -26,8 +26,8 @@ def reflection():
     print("(", end ="")
     print("%.2f" % float(x), end =", ")
     print("%.2f" % float(y), end =") => (")
-    print("%.2f" % float(x), end =", ")
-    print("%.2f" % float(y), end =")")
+    print("%.2f" % float(a), end =", ")
+    print("%.2f" % float(b), end =")")
     print()
     exit(0)
 
@@ -38,8 +38,8 @@ def rotation():
         i = int(sys.argv[4])
     except:
         exit(84)
-    a = x * i
-    b = x * i
+    a = math.cos(math.radians(i)) * y
+    b = math.sin(math.radians(i)) * x
     print("Rotation by a ", end ="")
     print(i, end ="")
     print(" degree angle")
@@ -51,8 +51,8 @@ def rotation():
     print("(", end ="")
     print("%.2f" % float(x), end =", ")
     print("%.2f" % float(y), end =") => (")
-    print("%.2f" % float(y), end =", ")
-    print("%.2f" % float(x), end =")")
+    print("%.2f" % float(a), end =", ")
+    print("%.2f" % float(b), end =")")
     print()
     exit(0)
 
